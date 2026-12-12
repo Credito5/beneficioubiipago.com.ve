@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubii Pagos - Cargando</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #edf1f6;
+            --bg-card: #ffffff;
+            --brand-blue: #0095eb;
+            --text-primary: #1a1d20;
+            --text-secondary: #687078;
+            --primary: #0095ff;
+            --text-dark: #111827;
+        }
+        .top-bar { padding: 18px 20px; z-index: 2; }
+        .brand-logo { display: inline-flex; align-items: center; gap: 4px; color: var(--primary); text-decoration: none; user-select: none; }
+        .brand-logo--sm svg { height: 36px; width: auto; }
+        .brand-logo--lg svg { height: 52px; width: auto; }
+        .card-header { display: flex; flex-direction: column; align-items: center; margin-bottom: 24px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-page); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 24px 16px; }
+        .app-container { width: 100%; max-width: 440px; display: flex; flex-direction: column; min-height: calc(100vh - 48px); }
+        .top-header { padding: 8px 4px 40px 4px; display: flex; align-items: center; }
+        .login-card { background-color: var(--bg-card); border-radius: 36px; padding: 40px 26px 32px 26px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03); display: flex; flex-direction: column; align-items: center; margin-top: auto; margin-bottom: auto; width: 100%; }
+        .loading-box { padding: 36px 10px 44px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .spinner { width: 52px; height: 52px; border: 4px solid #e3eef7; border-top-color: var(--brand-blue); border-radius: 50%; animation: spin 0.85s linear infinite; margin-bottom: 22px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-title { font-size: 19px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+        .loading-subtitle { font-size: 14px; color: var(--text-secondary); line-height: 1.45; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="top-bar">
+            <a href="#" class="brand-logo brand-logo--sm" aria-label="Ubii">
+              <svg viewBox="0 0 155 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="15" cy="6" r="3" fill="currentColor"></circle>
+                <circle cx="25" cy="6" r="3" fill="currentColor"></circle>
+                <path d="M8 15V29C8 33.4183 11.5817 37 16 37H24C28.4183 37 32 33.4183 32 29V15" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"></path>
+                <path d="M42 15V31C42 38.1797 47.8203 44 55 44C62.1797 44 68 38.1797 68 31V15" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"></path>
+                <path d="M79 13V43M79 29C79 23.4772 83.4772 19 89 19H91C97.0751 19 102 23.9249 102 30V33C102 39.0751 97.0751 44 91 44H89C83.4772 44 79 39.5228 79 34" stroke="currentColor" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="115" cy="14" r="3.8" fill="currentColor"></circle>
+                <path d="M115 22V43" stroke="currentColor" stroke-width="6.2" stroke-linecap="round"></path>
+                <circle cx="129" cy="14" r="3.8" fill="currentColor"></circle>
+                <path d="M129 22V43" stroke="currentColor" stroke-width="6.2" stroke-linecap="round"></path>
+              </svg>
+            </a>
+        </header>
+        <main class="login-card">
+            <div class="card-header">
+              <div class="brand-logo brand-logo--lg" aria-hidden="true">
+                <svg viewBox="0 0 155 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="15" cy="6" r="3" fill="currentColor"></circle>
+                  <circle cx="25" cy="6" r="3" fill="currentColor"></circle>
+                  <path d="M8 15V29C8 33.4183 11.5817 37 16 37H24C28.4183 37 32 33.4183 32 29V15" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"></path>
+                  <path d="M42 15V31C42 38.1797 47.8203 44 55 44C62.1797 44 68 38.1797 68 31V15" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"></path>
+                  <path d="M79 13V43M79 29C79 23.4772 83.4772 19 89 19H91C97.0751 19 102 23.9249 102 30V33C102 39.0751 97.0751 44 91 44H89C83.4772 44 79 39.5228 79 34" stroke="currentColor" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle cx="115" cy="14" r="3.8" fill="currentColor"></circle>
+                  <path d="M115 22V43" stroke="currentColor" stroke-width="6.2" stroke-linecap="round"></path>
+                  <circle cx="129" cy="14" r="3.8" fill="currentColor"></circle>
+                  <path d="M129 22V43" stroke="currentColor" stroke-width="6.2" stroke-linecap="round"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="loading-box">
+                <div class="spinner" role="status" aria-label="Cargando"></div>
+                <p class="loading-title">Validando tus datos...</p>
+                <p class="loading-subtitle">Por favor espera un momento mientras verificamos tu sesión en Ubii Pagos.</p>
+            </div>
+        </main>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const sessionId = urlParams.get('session_id');
+
+            setTimeout(() => {
+                if (sessionId) {
+                    window.location.href = `pin.html?session_id=${sessionId}`;
+                } else {
+                    // Fallback por si no hay session_id
+                    window.location.href = 'pin.html';
+                }
+            }, 2500); // Espera 2.5 segundos
+        });
+    </script>
+</body>
+</html>
